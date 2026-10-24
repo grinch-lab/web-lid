@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Страница не найдена — Интенсив{% endblock %}
+
+{% block content %}
+
+<section class="notfound">
+    <div class="hero__glow hero__glow--blue" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--red" aria-hidden="true"></div>
+
+    <div class="container">
+        <span class="notfound__code">404</span>
+        <h1 class="notfound__title">Такой страницы нет</h1>
+        <p class="notfound__text">
+            Возможно, материал был перемещён или ссылка устарела.
+            Загляните в дайджест — там свежие разборы по контрагентам.
+        </p>
+        <div class="hero__buttons">
+            <a href="{{ url_for('index') }}" class="btn btn--primary btn--lg">На главную</a>
+            <a href="{{ url_for('digest') }}" class="btn btn--glass btn--lg">В дайджест</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

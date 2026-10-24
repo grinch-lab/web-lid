@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Виды факторинга — Интенсив{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="hero__glow hero__glow--blue" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--red" aria-hidden="true"></div>
+
+    <div class="container page-hero__inner">
+        <span class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span> 6 форматов финансирования</span>
+        <h1 class="page-hero__title">Виды факторинга</h1>
+        <p class="page-hero__text">
+            Факторинг бывает разным: деньги можно получить до отгрузки или после,
+            риск просрочки — оставить на себе или передать фактору, а сделку —
+            вести одному фактору или консорциуму. Ниже — каждый вид с особенностями
+            и ограничениями, чтобы вы выбрали подходящий.
+        </p>
+    </div>
+</section>
+
+<!-- ================= КАРТОЧКИ ВИДОВ ================= -->
+<section class="section">
+    <div class="container">
+
+        <div class="types-grid">
+            {% for item in types %}
+            <article class="type-card type-card--{{ item['accent'] }} reveal">
+
+                <div class="type-card__head">
+                    <span class="type-card__num">{{ "%02d"|format(loop.index) }}</span>
+                    <div>
+                        <h3 class="type-card__title">{{ item['title'] }}</h3>
+                        <span class="type-card__subtitle">{{ item['subtitle'] }}</span>
+                    </div>
+                </div>
+
+                <p class="type-card__short">{{ item['short'] }}</p>
+                <p class="type-card__desc">{{ item['description'] }}</p>
+
+                <div class="type-card__meta">
+                    <div><b>Когда деньги</b><span>{{ item['money'] }}</span></div>
+                    <div><b>Срок</b><span>{{ item['term'] }}</span></div>
+                    <div><b>Риск просрочки</b><span>{{ item['risk'] }}</span></div>
+                </div>
+
+                <h4 class="type-card__h type-card__h--plus">Особенности</h4>
+                <ul class="type-card__list type-card__list--plus">
+                    {% for feature in item['features'] %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h4 class="type-card__h type-card__h--minus">Ограничения</h4>
+                <ul class="type-card__list type-card__list--minus">
+                    {% for limit in item['limitations'] %}
+                    <li>{{ limit }}</li>
+                    {% endfor %}
+                </ul>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= СРАВНЕНИЕ ================= -->
+<section class="section section--alt">
+    <div class="container">
+
+        <div class="section__head reveal">
+            <span class="eyebrow">Сравнение</span>
+            <h2 class="section__title">Все форматы на одной странице</h2>
+            <p class="section__sub">
+                Коротко: когда приходят деньги, где остаётся риск и какое главное ограничение.
+            </p>
+        </div>
+
+        <div class="table-wrap reveal">
+            <table class="table table--compare">
+                <thead>
+                    <tr>
+                        <th>Вид факторинга</th>
+                        <th>Когда деньги</th>
+                        <th>Риск просрочки</th>
+                        <th>Срок</th>
+                        <th>Главное ограничение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in comparison %}
+                    <tr>
+                        {% for cell in row %}
+                        <td>{{ cell }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="table__note">
+            Таблица сравнения носит справочный характер. Финальные условия зависят от отрасли,
+            оборота, срока работы с покупателем и состояния вашей дебиторки.
+        </p>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta cta--slim">
+    <div class="container">
+        <div class="cta__box reveal">
+            <div>
+                <h2 class="cta__title">Подберём вид факторинга под вашу сделку</h2>
+                <p class="cta__text">Покажем расчёт, лимит и AI-прогноз по вашим покупателям — в кабинете, вход по ИНН.</p>
+            </div>
+            <div class="cta__actions">
+                <a href="{{ url_for('login') }}" class="btn btn--white btn--lg">Войти по ИНН</a>
+                <a href="{{ url_for('company') }}" class="btn btn--outline-white btn--lg">О компании</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

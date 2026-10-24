@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ item['title'] }} — Интенсив{% endblock %}
+
+{% block content %}
+
+<section class="article-hero">
+    <div class="container">
+        <nav class="crumbs">
+            <a href="{{ url_for('index') }}">Главная</a>
+            <span>/</span>
+            <a href="{{ url_for('digest') }}">AI-дайджест</a>
+            <span>/</span>
+            <span class="crumbs__current">{{ item['category'] }}</span>
+        </nav>
+
+        <span class="chip chip--1">{{ item['category'] }}</span>
+        <h1 class="article__title">{{ item['title'] }}</h1>
+
+        <div class="article__meta">
+            <span>👤 {{ item['author'] }}</span>
+            <span>📅 {{ item['date'] }}</span>
+            <span>⏱ {{ item['read_time'] }}</span>
+        </div>
+    </div>
+</section>
+
+<article class="article">
+    <div class="container container--article">
+
+        {% for block in item['content'] %}
+            {% if block['type'] == 'h2' %}
+                <h2>{{ block['text'] }}</h2>
+            {% elif block['type'] == 'p' %}
+                <p>{{ block['text'] }}</p>
+            {% elif block['type'] == 'list' %}
+                <ul>
+                    {% for line in block['items'] %}
+                    <li>{{ line }}</li>
+                    {% endfor %}
+                </ul>
+            {% elif block['type'] == 'quote' %}
+                <blockquote>{{ block['text'] }}</blockquote>
+            {% endif %}
+        {% endfor %}
+
+        <div class="article__tags">
+            {% for tag in item['tags'] %}
+            <span class="tag">#{{ tag }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="article__cta">
+            <div>
+                <h3>Проверим ваших контрагентов</h3>
+                <p>AI-скоринг, прогноз оплаты и лимит — в личном кабинете, вход по ИНН.</p>
+            </div>
+            <a href="{{ url_for('login') }}" class="btn btn--primary">Войти по ИНН</a>
+        </div>
+    </div>
+</article>
+
+{% if related %}
+<section class="section section--alt section--tight">
+    <div class="container">
+        <div class="section__head section__head--row reveal">
+            <div>
+                <span class="eyebrow">Читайте также</span>
+                <h2 class="section__title">Ещё два материала</h2>
+            </div>
+            <a href="{{ url_for('digest') }}" class="btn btn--ghost">Все материалы</a>
+        </div>
+
+        <div class="grid grid-2">
+            {% for other in related %}
+            <article class="card reveal" data-category="{{ other['category'] }}">
+                <div class="card__head">
+                    <span class="chip chip--{{ loop.index0 % 5 }}">{{ other['category'] }}</span>
+                    <span class="card__date">{{ other['date'] }}</span>
+                </div>
+                <h3 class="card__title">{{ other['title'] }}</h3>
+                <p class="card__text">{{ other['preview'] }}</p>
+                <div class="card__foot">
+                    <span class="card__time">⏱ {{ other['read_time'] }}</span>
+                    <a href="{{ url_for('material', material_id=other['id']) }}" class="btn btn--primary btn--sm">Открыть материал</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

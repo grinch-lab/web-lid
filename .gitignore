@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+
+# Данные времени выполнения (создаются сами на сервере)
+posts.json
+scheduled.json
+telegram_pending.json
+
+# Лишние файлы
+*.mp4
+*.zip

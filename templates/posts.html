@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Посты владельца сайта — Интенсив{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="hero__glow hero__glow--blue" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--red" aria-hidden="true"></div>
+
+    <div class="container page-hero__inner">
+        <span class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span> Посты владельца сайта</span>
+        <h1 class="page-hero__title">Опубликованные посты</h1>
+        <p class="page-hero__text">
+            Всё, что вы собрали в генераторе и опубликовали. Посты живут и в
+            <a href="{{ url_for('digest') }}" class="page-hero__link">AI-дайджесте</a> — вместе со статьями.
+            <a href="{{ url_for('scheduled') }}" class="page-hero__link">Отложенные посты</a> — публикация в заданное время.
+        </p>
+
+        <div class="digest__controls">
+            <div class="search">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input type="search" id="postsSearch" placeholder="Поиск по постам…" aria-label="Поиск по постам">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert {{ 'alert--success' if category == 'success' else 'alert--error' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if posts %}
+        <p class="digest__count" id="postsCount">Опубликовано {{ posts|length }} постов</p>
+
+        <div class="grid grid-3" id="postsGrid">
+            {% for item in posts %}
+            <article class="card card--digest reveal"
+                     data-title="{{ item['title']|lower }} {{ item['preview']|lower }} {{ item['author']|lower }}">
+                <div class="card__head">
+                    <span class="chip chip--0">Пост · {{ item['mood_title'] }}</span>
+                    <span class="card__date">{{ item['created_at'] }}</span>
+                </div>
+
+                <h3 class="card__title">{{ item['title'] }}</h3>
+                <p class="card__text">{{ item['preview'] }}</p>
+
+                <div class="card__tags">
+                    {% for tag in item['hashtags'] %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="card__foot">
+                    <span class="card__time">👤 {{ item['author'] }} · ⏱ {{ item['read_time'] }}</span>
+                    <div class="card__foot-actions">
+                        <a href="{{ url_for('post', post_id=item['id']) }}" class="btn btn--primary btn--sm">Открыть пост</a>
+                        <form method="post" action="{{ url_for('delete_post', post_id=item['id']) }}" onsubmit="return confirm('Удалить пост?');">
+                            <button class="btn btn--ghost btn--sm" type="submit">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="digest__empty" id="postsEmpty" hidden>
+            <span class="digest__empty-icon">🔍</span>
+            <h3>Ничего не нашлось</h3>
+            <p>Попробуйте другой запрос или сбросьте поиск.</p>
+            <button class="btn btn--ghost" type="button" id="postsReset">Сбросить поиск</button>
+        </div>
+
+        {% else %}
+        <div class="digest__empty">
+            <span class="digest__empty-icon">✍️</span>
+            <h3>Постов пока нет</h3>
+            <p>Соберите первый пост в генераторе и нажмите «Опубликовать в AI-дайджест».</p>
+            <a href="{{ url_for('generator') }}" class="btn btn--primary">Открыть генератор</a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+<section class="cta cta--slim">
+    <div class="container">
+        <div class="cta__box reveal">
+            <div>
+                <h2 class="cta__title">Нужен ещё один пост?</h2>
+                <p class="cta__text">Генератор соберёт текст под новую тему за пару секунд.</p>
+            </div>
+            <div class="cta__actions">
+                <a href="{{ url_for('generator') }}" class="btn btn--white btn--lg">Сформировать пост</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

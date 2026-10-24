@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block title %}О компании — Интенсив{% endblock %}
+
+{% block content %}
+
+<!-- ================= ШАПКА КОМПАНИИ ================= -->
+<section class="page-hero page-hero--company">
+    <div class="hero__glow hero__glow--blue" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--red" aria-hidden="true"></div>
+
+    <div class="container page-hero__inner">
+        <span class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span> {{ company['license'] }}</span>
+        <h1 class="page-hero__title">{{ company['tagline'] }}</h1>
+        <p class="page-hero__text">{{ company['lead'] }}</p>
+
+        <div class="hero__buttons">
+            <a href="{{ url_for('login') }}" class="btn btn--primary btn--lg">Получить предложение</a>
+            <a href="{{ url_for('types') }}" class="btn btn--glass btn--lg">Виды факторинга</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ЦИФРЫ ================= -->
+<section class="section section--tight">
+    <div class="container">
+        <div class="facts">
+            {% for fact in company['facts'] %}
+            <div class="fact reveal">
+                <strong class="fact__value">{{ fact['value'] }}</strong>
+                <span class="fact__label">{{ fact['label'] }}</span>
+                <span class="fact__hint">{{ fact['hint'] }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= КТО МЫ ================= -->
+<section class="section section--alt" id="principles">
+    <div class="container about">
+        <div class="about__text reveal">
+            <span class="eyebrow">Кто мы</span>
+            <h2 class="section__title">Фактор, который объясняет цифры</h2>
+            <p>
+                «Интенсив» — факторинговая компания. Мы выкупаем у поставщиков право
+                получить деньги с отложенных платежей и перечисляем оборотные средства
+                в день обращения заявки.
+            </p>
+            <p>
+                Главное отличие от классического фактора — AI-дайджест. Раз в неделю мы
+                разбираем портфель контрагентов и объясняем простыми словами: кто задержит
+                оплату, где выросла просрочка и сколько лимита стоит держать в запасе.
+            </p>
+            <p>
+                Мы работаем с 37 отраслями: от производителей кофе и стройматериалов
+                до металлургии и агропереработки. С каждым новым клиентом растёт и точность
+                модели прогнозирования.
+            </p>
+
+            <div class="about__cta">
+                <a href="{{ url_for('login') }}" class="btn btn--primary">Войти по ИНН</a>
+                <a href="{{ url_for('digest') }}" class="btn btn--ghost">Читать дайджест</a>
+            </div>
+        </div>
+
+        <div class="about__side reveal">
+            <div class="principle">
+                {% for principle in company['principles'] %}
+                <div class="principle__item">
+                    <span class="principle__mark">{{ loop.index }}</span>
+                    <div>
+                        <b>{{ principle['title'] }}</b>
+                        <p>{{ principle['text'] }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ИСТОРИЯ ================= -->
+<section class="section">
+    <div class="container">
+        <div class="section__head reveal">
+            <span class="eyebrow">История</span>
+            <h2 class="section__title">Как мы сюда пришли</h2>
+        </div>
+
+        <div class="timeline">
+            {% for step in company['timeline'] %}
+            <div class="timeline__item reveal">
+                <span class="timeline__dot" aria-hidden="true"></span>
+                <span class="timeline__year">{{ step['year'] }}</span>
+                <div class="timeline__body">
+                    <h3>{{ step['title'] }}</h3>
+                    <p>{{ step['text'] }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= ВИДЫ ФАКТОРИНГА (коротко) ================= -->
+<section class="section section--alt">
+    <div class="container">
+        <div class="section__head section__head--row reveal">
+            <div>
+                <span class="eyebrow">Продукт</span>
+                <h2 class="section__title">Какие виды факторинга мы делаем</h2>
+            </div>
+            <a href="{{ url_for('types') }}" class="btn btn--ghost">Все виды и сравнение</a>
+        </div>
+
+        <div class="grid grid-3">
+            {% for item in types %}
+            <article class="mini-type mini-type--{{ item['accent'] }} reveal">
+                <span class="mini-type__num">{{ "%02d"|format(loop.index) }}</span>
+                <h3>{{ item['title'] }}</h3>
+                <p class="mini-type__short">{{ item['short'] }}</p>
+                <div class="mini-type__meta">
+                    <span>Деньги: {{ item['money'] }}</span>
+                    <span>Срок: {{ item['term'] }}</span>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= ПАРТНЁРЫ И КОМАНДА ================= -->
+<section class="section" id="team">
+    <div class="container">
+        <div class="section__head reveal">
+            <span class="eyebrow">Команда и партнёры</span>
+            <h2 class="section__title">Те, кто отвечает за результат</h2>
+        </div>
+
+        <div class="team">
+            {% for person in company['team'] %}
+            <div class="team-card reveal">
+                <span class="team-card__avatar">{{ person['name'][0] }}</span>
+                <b class="team-card__name">{{ person['name'] }}</b>
+                <span class="team-card__role">{{ person['role'] }}</span>
+                <span class="team-card__note">{{ person['note'] }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="partners reveal">
+            <span class="partners__label">Банки-партнёры</span>
+            <div class="partners__list">
+                {% for partner in company['partners'] %}
+                <span class="partner">{{ partner }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= РЕКВИЗИТЫ ================= -->
+<section class="section section--alt section--tight" id="requisites">
+    <div class="container">
+        <div class="section__head reveal">
+            <span class="eyebrow">Документы</span>
+            <h2 class="section__title">Реквизиты и лицензия</h2>
+        </div>
+
+        <div class="table-wrap reveal">
+            <table class="table">
+                <tbody>
+                    {% for row in company['requisites'] %}
+                    <tr>
+                        <td class="table__key">{{ row[0] }}</td>
+                        <td><b>{{ row[1] }}</b></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="table__note">
+            Демо-проект: реквизиты и лицензия вымышлены и приведены для примера оформления страницы.
+        </p>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta cta--slim">
+    <div class="container">
+        <div class="cta__box reveal">
+            <div>
+                <h2 class="cta__title">Поговорим о вашем обороте</h2>
+                <p class="cta__text">Покажем лимит, ставку и прогноз по контрагентам — вход по ИНН, без регистрации.</p>
+            </div>
+            <div class="cta__actions">
+                <a href="{{ url_for('login') }}" class="btn btn--white btn--lg">Войти по ИНН</a>
+                <a href="{{ url_for('types') }}" class="btn btn--outline-white btn--lg">Виды факторинга</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

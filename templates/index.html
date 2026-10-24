@@ -1,0 +1,478 @@
+{% extends "base.html" %}
+{% block title %}Интенсив — факторинг за 1 день и AI-дайджест по контрагентам{% endblock %}
+
+{% block content %}
+
+<!-- ================= ГЕРОЙ ================= -->
+<section class="hero">
+    <div class="hero__glow hero__glow--blue" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--red" aria-hidden="true"></div>
+
+    <div class="container hero__inner">
+
+        <div class="hero__text">
+            <span class="eyebrow eyebrow--light">
+                <span class="eyebrow__dot"></span> AI-дайджест для контрагентов
+            </span>
+
+            <h1 class="hero__title">
+                Деньги за&nbsp;<span class="grad">1&nbsp;день</span><br>
+                а риски контрагентов —<br>
+                <span class="grad">в вашем телефоне</span>
+            </h1>
+
+            <p class="hero__text-lead">
+                Финансируем поставки по ставке «ключ&nbsp;+&nbsp;2,5&nbsp;п.п.» —
+                сейчас это {{ "%.2f"|format(KEY_RATE + 2.5)|replace(".", ",") }}&nbsp;% годовых —
+                и каждую неделю присылаем AI-дайджест: кто из покупателей опасен,
+                кто задержит оплату и на какую сумму стоит поднять лимит.
+            </p>
+
+            <div class="hero__buttons">
+                <a href="{{ url_for('login') }}" class="btn btn--primary btn--lg">Получить предложение</a>
+                <a href="{{ url_for('digest') }}" class="btn btn--glass btn--lg">Читать дайджест</a>
+            </div>
+
+            <div class="hero__note">
+                <span class="dot dot--green"></span> Решение по лимиту за 15 минут
+                <span class="dot dot--red"></span> Деньги на счёт в день подписания
+            </div>
+        </div>
+
+        <!-- Макет личного кабинета в hero -->
+        <div class="hero__visual" aria-hidden="true">
+            <div class="mock">
+                <div class="mock__head">
+                    <span class="mock__label">Заявка Ф-1457</span>
+                    <span class="badge badge--green">Одобрена</span>
+                </div>
+                <div class="mock__sum">3 450 000 ₽</div>
+                <div class="mock__row"><span>Покупатель</span><b>АО «Гранд Ритейл»</b></div>
+                <div class="mock__row"><span>Срок отсрочки</span><b>45 дней</b></div>
+                <div class="mock__row"><span>Ставка</span><b>ключ + 2,5 п.п.</b></div>
+
+                <div class="mock__chart">
+                    <span style="--h: 42%"></span>
+                    <span style="--h: 63%"></span>
+                    <span style="--h: 52%"></span>
+                    <span style="--h: 78%"></span>
+                    <span style="--h: 96%"></span>
+                </div>
+
+                <div class="mock__buttons">
+                    <span class="mock__btn mock__btn--active">Финансировать</span>
+                    <span class="mock__btn">В реестр</span>
+                </div>
+            </div>
+
+            <div class="float-chip float-chip--ai">
+                <b>AI-скоринг: 94/100</b>
+                <small>контрагент проверен за 4 минуты</small>
+            </div>
+
+            <div class="float-chip float-chip--pay">
+                <b>Деньги завтра к 12:00</b>
+                <small>без залога и поручительств</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Полоса цифр -->
+    <div class="container">
+        <div class="stats-strip">
+            <div class="stat">
+                <span class="stat__value">1 <em>день</em></span>
+                <span class="stat__label">от подачи заявки до денег на счёте</span>
+            </div>
+            <div class="stat">
+                <span class="stat__value"><em>ключ</em> {{ "%.2f"|format(KEY_RATE)|replace(".", ",") }} %</span>
+                <span class="stat__label">ключевая ставка ЦБ РФ на сегодня</span>
+            </div>
+            <div class="stat">
+                <span class="stat__value"><span class="counter" data-target="250">0</span>+</span>
+                <span class="stat__label">компаний пользуются факторингом</span>
+            </div>
+            <div class="stat">
+                <span class="stat__value"><span class="counter" data-target="4.8" data-decimals="1">0</span> <em>млрд ₽</em></span>
+                <span class="stat__label">профинансировано за 2026 год</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ВОЗМОЖНОСТИ ================= -->
+<section class="section" id="features">
+    <div class="container">
+
+        <div class="section__head reveal">
+            <span class="eyebrow">Возможности</span>
+            <h2 class="section__title">Факторинг, который понимает бизнес</h2>
+            <p class="section__sub">
+                Мы не просто покупаем счета. Мы смотрим на вашу цепочку поставок
+                целиком и предлагаем деньги там, где они нужны прямо сейчас.
+            </p>
+        </div>
+
+        <div class="grid grid-3">
+
+            <article class="feature reveal">
+                <span class="feature__icon feature__icon--blue">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h5"/>
+                    </svg>
+                </span>
+                <h3>Финансирование поставки и постфактум</h3>
+                <p>Деньги до отгрузки или сразу после — выбираете формат, который подходит вашему циклу.</p>
+            </article>
+
+            <article class="feature reveal">
+                <span class="feature__icon feature__icon--red">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v3"/><path d="M4.5 6.5l2.2 2.2"/><path d="M19.5 6.5l-2.2 2.2"/><path d="M7 15h10"/><path d="M8 11h8"/><path d="M9 19h6"/>
+                    </svg>
+                </span>
+                <h3>AI-дайджест каждый понедельник</h3>
+                <p>Короткий отчёт: кто просит отсрочку, где растёт просрочка и сколько лимита держать в запасе.</p>
+            </article>
+
+            <article class="feature reveal">
+                <span class="feature__icon feature__icon--grad">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+                    </svg>
+                </span>
+                <h3>Без залога и поручительств</h3>
+                <p>Работаем с оборотными средствами и дебиторкой, а не с вашим имуществом.</p>
+            </article>
+
+            <article class="feature reveal">
+                <span class="feature__icon feature__icon--blue">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                    </svg>
+                </span>
+                <h3>Решение за 15 минут</h3>
+                <p>Заявка, проверка контрагента и акцепт — в одном окне, без визитов и бумаг.</p>
+            </article>
+
+            <article class="feature reveal">
+                <span class="feature__icon feature__icon--red">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="12" width="3" height="4" rx="1"/><rect x="13" y="8" width="3" height="8" rx="1"/><path d="M19 15l2 2 4-4"/>
+                    </svg>
+                </span>
+                <h3>Гибкие лимиты</h3>
+                <p>Лимит растёт вместе с оборотами: до 15 млн ₽ и выше без пересмотра договора.</p>
+            </article>
+
+            <article class="feature reveal">
+                <span class="feature__icon feature__icon--grad">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/><path d="M7 9h6"/><path d="M7 12h9"/>
+                    </svg>
+                </span>
+                <h3>Два личных кабинета</h3>
+                <p>Поставщик управляет финансированием, покупатель — реестрами и подтверждениями.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= КАК РАБОТАЕТ ================= -->
+<section class="section section--alt" id="how">
+    <div class="container">
+
+        <div class="section__head reveal">
+            <span class="eyebrow">Как это работает</span>
+            <h2 class="section__title">Четыре шага от счёта до денег</h2>
+        </div>
+
+        <div class="steps">
+            <div class="step reveal">
+                <span class="step__num">1</span>
+                <h3>Заявка</h3>
+                <p>Загружаете счёт и договор в кабинете. Можно прямо с телефона.</p>
+            </div>
+            <div class="step reveal">
+                <span class="step__num">2</span>
+                <h3>AI-проверка</h3>
+                <p>Модель оценивает дебитора и даёт прогноз оплаты за 30 дней вперёд.</p>
+            </div>
+            <div class="step reveal">
+                <span class="step__num">3</span>
+                <h3>Акцепт</h3>
+                <p>Покупатель подтверждает счёт. Это занимает один день, а не неделю.</p>
+            </div>
+            <div class="step reveal">
+                <span class="step__num">4</span>
+                <h3>Деньги</h3>
+                <p>Перечисляем сумму за вычетом комиссии. Остальное получите от покупателя.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= КАЛЬКУЛЯТОР ================= -->
+<section class="section" id="calc">
+    <div class="container">
+
+        <div class="section__head reveal">
+            <span class="eyebrow">Калькулятор</span>
+            <h2 class="section__title">Посчитайте стоимость денег</h2>
+            <p class="section__sub">
+                Укажите сумму счёта, отсрочку, надбавку к ключевой ставке и коэффициент
+                финансирования — покажем комиссию, выплату сейчас и дату возврата.
+                Ключевую ставку ЦБ РФ мы подставляем сами, она всегда актуальная.
+            </p>
+        </div>
+
+        <div class="calc reveal">
+            <div class="calc__form">
+
+                <div class="calc__field">
+                    <div class="calc__label">
+                        <span>Сумма счёта</span>
+                        <output id="sumOut">3 000 000 ₽</output>
+                    </div>
+                    <input type="range" id="sumRange" min="100000" max="15000000" step="100000" value="3000000">
+                    <div class="calc__scale"><span>100 тыс.</span><span>15 млн ₽</span></div>
+                </div>
+
+                <div class="calc__field">
+                    <div class="calc__label">
+                        <span>Отсрочка платежа</span>
+                        <output id="daysOut">60 дней</output>
+                    </div>
+                    <input type="range" id="daysRange" min="15" max="180" step="5" value="60">
+                    <div class="calc__scale"><span>15 дней</span><span>180 дней</span></div>
+                </div>
+
+                <!-- Ключевая ставка (только чтение) + гибкий выбор ставки -->
+                <div class="calc__field calc__field--rate">
+                    <div class="calc__label">
+                        <span>Ставка факторинга</span>
+                        <output id="rateOut">{{ "%.2f"|format(KEY_RATE + DEFAULT_SPREAD)|replace(".", ",") }} %</output>
+                    </div>
+
+                    <div class="calc__rate-row">
+                        <!-- Ключ подставляет сервер (данные с сайта Банка России), изменить его нельзя -->
+                        <div class="calc__key" id="keyRateBox" data-key-rate="{{ KEY_RATE }}">
+                            <span class="calc__key-label">Ключевая ставка ЦБ РФ</span>
+                            <b class="calc__key-value" id="keyOut">{{ "%.2f"|format(KEY_RATE)|replace(".", ",") }} %</b>
+                            <span class="calc__key-note">
+                                {% if KEY_RATE_LIVE %}
+                                    действует с {{ KEY_RATE_DATE }}
+                                {% else %}
+                                    запасное значение — проверьте на cbr.ru
+                                {% endif %}
+                            </span>
+                            <a class="calc__key-link" href="https://www.cbr.ru/hd_base/KeyRate/" target="_blank" rel="noopener">cbr.ru ↗</a>
+                        </div>
+
+                        <!-- Выбор ставки: ползунок с любой надбавкой + быстрые тарифы -->
+                        <div class="calc__spread">
+                            <div class="calc__label calc__label--sub">
+                                <span>Надбавка к ключу</span>
+                                <output id="spreadOut">+{{ "%.1f"|format(DEFAULT_SPREAD)|replace(".", ",") }} п.п.</output>
+                            </div>
+                            <input type="range" id="spreadRange" min="0" max="{{ SPREAD_MAX }}" step="0.5" value="{{ DEFAULT_SPREAD }}">
+                            <div class="calc__scale"><span>0 п.п.</span><span>{{ SPREAD_MAX|int }} п.п.</span></div>
+
+                            <div class="calc__presets" id="ratePresets">
+                                {% for option in RATE_OPTIONS %}
+                                <button type="button" class="calc__preset" data-spread="{{ option['spread'] }}" title="{{ option['note'] }}">
+                                    {{ option['title'] }}
+                                </button>
+                                {% endfor %}
+                                <span class="calc__preset-custom" id="presetCustom" hidden>свой вариант</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="calc__line" id="rateNote">Итоговая ставка: 18,00 % годовых</p>
+                </div>
+
+                <!-- Коэффициент финансирования -->
+                <div class="calc__field">
+                    <div class="calc__label">
+                        <span>Коэффициент финансирования</span>
+                        <output id="kfOut">90 %</output>
+                    </div>
+                    <input type="range" id="kfRange" min="50" max="100" step="5" value="90">
+                    <div class="calc__scale"><span>50 %</span><span>100 %</span></div>
+                    <p class="calc__line">
+                        Это доля счёта, которую фактор выплачивает сразу. Остальное удерживается
+                        до оплаты покупателем и возвращается вам вместе с комиссией.
+                    </p>
+                </div>
+
+                <p class="calc__hint">Расчёт предварительный. Точную ставку подтверждает менеджер после проверки контрагента.</p>
+            </div>
+
+            <div class="calc__result">
+                <span class="calc__result-label">Вы получите на счёт</span>
+                <div class="calc__big" id="netOut">2 945 205 ₽</div>
+
+                <div class="calc__rows">
+                    <div class="calc__row"><span>Сумма счёта</span><b id="grossOut">3 000 000 ₽</b></div>
+                    <div class="calc__row"><span>Выплата сейчас (КФ <span id="kfRowOut">90 %</span>)</span><b id="advanceOut">2 700 000 ₽</b></div>
+                    <div class="calc__row"><span>Комиссия фактора</span><b id="feeOut">54 795 ₽</b></div>
+                    <div class="calc__row"><span>Ключевая ставка ЦБ</span><b id="keyRowOut">{{ "%.2f"|format(KEY_RATE)|replace(".", ",") }} %</b></div>
+                    <div class="calc__row"><span>Ставка факторинга</span><b id="rateRowOut">{{ "%.2f"|format(KEY_RATE + DEFAULT_SPREAD)|replace(".", ",") }} %</b></div>
+                    <div class="calc__row"><span>Удержится до оплаты</span><b id="restOut">300 000 ₽</b></div>
+                    <div class="calc__row"><span>Дата возврата</span><b id="dateOut">20 декабря 2026</b></div>
+                </div>
+
+                <p class="calc__warn" id="calcWarn" {% if KEY_RATE_LIVE %}hidden{% endif %}>
+                    {%- if not KEY_RATE_LIVE -%}
+                    Ключевая ставка сейчас недоступна — показано запасное значение. Проверьте актуальную на сайте Банка России.
+                    {%- endif -%}
+                </p>
+
+                <a href="{{ url_for('login') }}" class="btn btn--primary btn--block">Зафиксировать предложение</a>
+                <small class="calc__note">Вход по ИНН — 15 секунд</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ВИДЫ ФАКТОРИНГА ================= -->
+<section class="section section--alt" id="formats">
+    <div class="container">
+
+        <div class="section__head section__head--row reveal">
+            <div>
+                <span class="eyebrow">Виды факторинга</span>
+                <h2 class="section__title">Шесть способов получить деньги</h2>
+                <p class="section__sub">
+                    Формат определяет момент выплаты, срок и то, кто отвечает за просрочку.
+                    У каждого свои особенности и ограничения.
+                </p>
+            </div>
+            <a href="{{ url_for('types') }}" class="btn btn--ghost">Все виды и сравнение</a>
+        </div>
+
+        <div class="grid grid-3">
+            {% for item in types %}
+            <article class="mini-type mini-type--{{ item['accent'] }} reveal">
+                <span class="mini-type__num">{{ "%02d"|format(loop.index) }}</span>
+                <h3>{{ item['title'] }}</h3>
+                <span class="mini-type__subtitle">{{ item['subtitle'] }}</span>
+                <p class="mini-type__short">{{ item['short'] }}</p>
+                <div class="mini-type__meta">
+                    <span>Деньги: {{ item['money'] }}</span>
+                    <span>Срок: {{ item['term'] }}</span>
+                    <span>Риск: {{ item['risk'] }}</span>
+                </div>
+                <a href="{{ url_for('types') }}" class="link-arrow">Особенности и ограничения →</a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= ДАЙДЖЕСТ (превью) ================= -->
+<section class="section" id="digest-preview">
+    <div class="container">
+
+        <div class="section__head section__head--row reveal">
+            <div>
+                <span class="eyebrow">AI-дайджест</span>
+                <h2 class="section__title">Свежие материалы для вашей цепочки</h2>
+            </div>
+            <a href="{{ url_for('digest') }}" class="btn btn--ghost">Все материалы</a>
+        </div>
+
+        <div class="grid grid-3">
+            {% for item in featured %}
+            <article class="card reveal" data-category="{{ item['category'] }}">
+                <div class="card__head">
+                    <span class="chip chip--{{ loop.index }}">{{ item['category'] }}</span>
+                    <span class="card__date">{{ item['date'] }}</span>
+                </div>
+                <h3 class="card__title">{{ item['title'] }}</h3>
+                <p class="card__text">{{ item['preview'] }}</p>
+                <div class="card__foot">
+                    <span class="card__time">⏱ {{ item['read_time'] }}</span>
+                    <a href="{{ url_for('material', material_id=item['id']) }}" class="btn btn--primary btn--sm">Открыть материал</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section section--alt" id="faq">
+    <div class="container container--narrow">
+
+        <div class="section__head reveal">
+            <span class="eyebrow">FAQ</span>
+            <h2 class="section__title">Частые вопросы</h2>
+        </div>
+
+        <div class="faq">
+            <details class="faq__item reveal">
+                <summary>Как быстро приходят деньги?</summary>
+                <p>После того как покупатель подтвердил счёт (акцепт), мы перечисляем сумму за вычетом комиссии в течение одного рабочего дня. В среднем по нашим клиентам путь от заявки до денег занимает 19 часов.</p>
+            </details>
+            <details class="faq__item reveal">
+                <summary>Что нужно, чтобы получить предложение?</summary>
+                <p>ИНН компании, договор с покупателем и образец счёта. В личном кабинете этого достаточно для предварительного расчёта и AI-проверки контрагента.</p>
+            </details>
+            <details class="faq__item reveal">
+                <summary>Чем кабинет поставщика отличается от кабинета покупателя?</summary>
+                <p>Поставщик видит заявки на финансирование, счета и документы, а также AI-дайджест по своим покупателям. Покупатель видит подтверждения поставок, реестры на акцепт и риск-скоринг своих поставщиков.</p>
+            </details>
+            <details class="faq__item reveal">
+                <summary>Откуда берутся данные для дайджеста?</summary>
+                <p>Из открытых источников о компаниях, из вашей истории сделок в кабинете и из модели прогнозирования просрочки, которая обучается на счетах по всей нашей клиентской базе.</p>
+            </details>
+            <details class="faq__item reveal">
+                <summary>От чего зависит ставка и что такое коэффициент финансирования?</summary>
+                <p>
+                    Ставка факторинга = ключевая ставка ЦБ РФ + надбавка фактора.
+                    Ключевую ставку мы берём с сайта Банка России, она всегда актуальная
+                    (сейчас {{ "%.2f"|format(KEY_RATE)|replace(".", ",") }} %).
+                    Надбавку выбираете сами: готовые тарифы от 2,5 до 9 п.п. или любое
+                    значение до 20 п.п. ползунком. Коэффициент финансирования —
+                    доля счёта, которую мы перечисляем сразу: обычно 90 %, остальное удерживается
+                    до оплаты покупателем и возвращается вам вместе с комиссией.
+                </p>
+            </details>
+            <details class="faq__item reveal">
+                <summary>Какие бывают виды факторинга?</summary>
+                <p>
+                    Основных шесть: постфактум, финансирование поставки, вексельный, факторинг
+                    с покрытием риска, регрессный и консорциумный. У каждого свои особенности
+                    и ограничения — сравнили их
+                    <a href="{{ url_for('types') }}">на отдельной странице</a>.
+                </p>
+            </details>
+            <details class="faq__item reveal">
+                <summary>Можно ли пользоваться с телефона?</summary>
+                <p>Да. Сайт и личный кабинет адаптированы под смартфон: заявку можно подать и подписать документы, не открывая ноутбук.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+    <div class="container">
+        <div class="cta__box reveal">
+            <div>
+                <h2 class="cta__title">Посмотрите, сколько стоят ваши деньги сегодня</h2>
+                <p class="cta__text">Войдите по ИНН — кабинет покажет лимит, ставку и AI-прогноз по покупателям.</p>
+            </div>
+            <div class="cta__actions">
+                <a href="{{ url_for('login') }}" class="btn btn--white btn--lg">Войти по ИНН</a>
+                <a href="{{ url_for('digest') }}" class="btn btn--outline-white btn--lg">Сначала почитать</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

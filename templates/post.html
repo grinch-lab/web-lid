@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}{{ item['title'] }} — Интенсив{% endblock %}
+
+{% block content %}
+
+<section class="article-hero">
+    <div class="container">
+        <nav class="crumbs">
+            <a href="{{ url_for('index') }}">Главная</a>
+            <span>/</span>
+            <a href="{{ url_for('digest') }}">AI-дайджест</a>
+            <span>/</span>
+            <span class="crumbs__current">Пост от {{ item['author'] }}</span>
+        </nav>
+
+        <span class="chip chip--1">Пост · {{ item['mood_title'] }}</span>
+        <h1 class="article__title">{{ item['title'] }}</h1>
+
+        <div class="article__meta">
+            <span>👤 {{ item['author'] }}</span>
+            <span>📅 {{ item['created_at'] }}</span>
+            <span>⏱ {{ item['read_time'] }}</span>
+        </div>
+    </div>
+</section>
+
+<article class="article">
+    <div class="container container--article">
+
+        <!-- Абзацы поста: первый — с заголовком, дальше обычный текст -->
+        {% for paragraph in item['paragraphs'] %}
+            {% if loop.first %}
+                <p class="article__lead">{{ paragraph }}</p>
+            {% elif '\n' in paragraph %}
+                {% set lines = paragraph.split('\n') %}
+                <p>{{ lines[0] }}</p>
+                <ul>
+                    {% for line in lines[1:] %}
+                    <li>{{ line.lstrip('• ') }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>{{ paragraph }}</p>
+            {% endif %}
+        {% endfor %}
+
+        <div class="article__tags">
+            {% for tag in item['hashtags'] %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+
+        {% if item.get('sources') %}
+        <div class="article__sources">
+            <h3>Источники</h3>
+            <ul>
+                {% for src in item['sources'] %}
+                <li><a href="{{ src['url'] }}" target="_blank" rel="noopener">{{ src['title'] }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="post__actions">
+            <button class="btn btn--primary" type="button" id="copyPost" data-copy-target="postBody" data-title="Пост скопирован">
+                Скопировать пост
+            </button>
+            <button class="btn btn--ghost js-demo" type="button">Поделиться с командой</button>
+            <form method="post" action="{{ url_for('delete_post', post_id=item['id']) }}" onsubmit="return confirm('Удалить пост?');">
+                <button class="btn btn--ghost" type="submit">🗑 Удалить пост</button>
+            </form>
+            <!-- Скрытый текст поста — нужен только для копирования целиком -->
+            <textarea id="postBody" class="post__raw" readonly>{{ item['text'] }}</textarea>
+        </div>
+
+        <div class="article__cta">
+            <div>
+                <h3>Соберите свой пост</h3>
+                <p>Генератор соберёт текст под вашу нишу и опубликует его в дайджест.</p>
+            </div>
+            <a href="{{ url_for('generator') }}" class="btn btn--primary">Открыть генератор</a>
+        </div>
+    </div>
+</article>
+
+<section class="section section--alt section--tight">
+    <div class="container">
+        <div class="section__head section__head--row reveal">
+            <div>
+                <span class="eyebrow">Что дальше</span>
+                <h2 class="section__title">Ещё посты и материалы</h2>
+            </div>
+            <a href="{{ url_for('posts') }}" class="btn btn--ghost">Все посты</a>
+        </div>
+
+        <div class="grid grid-2">
+            <article class="card reveal">
+                <div class="card__head">
+                    <span class="chip chip--2">Все посты</span>
+                </div>
+                <h3 class="card__title">Посты владельца сайта</h3>
+                <p class="card__text">Всё, что опубликовано через генератор, с поиском по тексту.</p>
+                <div class="card__foot">
+                    <a href="{{ url_for('posts') }}" class="btn btn--primary btn--sm">Смотреть список</a>
+                </div>
+            </article>
+
+            <article class="card reveal">
+                <div class="card__head">
+                    <span class="chip chip--0">AI-дайджест</span>
+                </div>
+                <h3 class="card__title">Разборы и отраслевые обзоры</h3>
+                <p class="card__text">Статьи о рынке факторинга, рисках и работе с контрагентами.</p>
+                <div class="card__foot">
+                    <a href="{{ url_for('digest') }}" class="btn btn--primary btn--sm">Открыть дайджест</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

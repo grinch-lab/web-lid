@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}Генератор постов для AI-дайджеста — Интенсив{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="hero__glow hero__glow--blue" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--red" aria-hidden="true"></div>
+
+    <div class="container page-hero__inner">
+        <span class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span> От имени владельца сайта</span>
+        <h1 class="page-hero__title">Генератор постов</h1>
+        <p class="page-hero__text">
+            Напишите тему — нейросеть найдёт актуальную информацию в интернете, напишет
+            живой пост со ссылками на источники и мягким напоминанием о нас. Готовый текст
+            можно отредактировать, скопировать, опубликовать на сайт и в Telegram.
+        </p>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert {{ 'alert--success' if category == 'success' else 'alert--error' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="gen">
+
+            <!-- ============ ФОРМА ============ -->
+            <form class="gen__form" method="post" id="generatorForm">
+
+                <div class="gen__field">
+                    <label class="gen__label" for="topic">
+                        Тема поста <span class="gen__req">*</span>
+                    </label>
+                    <input class="gen__input" type="text" id="topic" name="topic"
+                           value="{{ form['topic'] }}" maxlength="160">
+                    <span class="gen__hint">
+                        Одно-два слова о сути — актуальные факты и ссылки на источники модель найдёт сама.
+                    </span>
+                </div>
+
+                <div class="gen__field">
+                    <span class="gen__label">Настроение поста</span>
+                    <div class="gen__moods" id="moods">
+                        {% for mood in moods %}
+                        <label class="gen__mood">
+                            <input type="radio" name="mood" value="{{ mood['key'] }}"
+                                   {{ 'checked' if form['mood'] == mood['key'] }}>
+                            <span class="gen__mood-card">
+                                <span class="gen__mood-emoji">{{ mood['emoji'] }}</span>
+                                <b>{{ mood['title'] }}</b>
+                                <small>{{ mood['hint'] }}</small>
+                            </span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <span class="gen__hint">
+                        Настроение превращается в инструкцию для модели: как писать и с какими эмоциями.
+                    </span>
+                </div>
+
+                <button class="btn btn--primary btn--lg btn--block" type="submit" name="action" value="generate">
+                    Сформировать пост
+                </button>
+
+                <p class="gen__note">
+                    {% if ai_ready %}
+                        Модель ищет свежую информацию в интернете (Tavily) и пишет пост
+                        со ссылками на первоисточники через <b>ProxyAPI</b>.
+                    {% else %}
+                        <b>Шаблонный режим.</b> Ключ ProxyAPI не найден — пост соберётся по шаблону.
+                        Добавьте <code>PROXY_API_KEY</code> в файл <code>.env</code>, чтобы включить нейросеть.
+                    {% endif %}
+                </p>
+            </form>
+
+            <!-- ============ ГОТОВЫЙ ПОСТ ============ -->
+            <div class="gen__result">
+                <div class="gen__result-head">
+                    <span class="gen__result-label">Готовый пост</span>
+                    {% if post %}
+                    <span class="chip chip--1">{{ post['mood_title'] }}</span>
+                    {% if post['source'] == 'ai' %}
+                    <span class="gen__source gen__source--ai">🤖 нейросеть · {{ post['model'] }}</span>
+                    {% else %}
+                    <span class="gen__source gen__source--fallback">📄 шаблонный режим</span>
+                    {% endif %}
+                    {% endif %}
+                </div>
+
+                {% if post %}
+
+                {% if post['error'] %}
+                <div class="alert alert--error gen__error">{{ post['error'] }}</div>
+                {% endif %}
+
+                <form method="post" class="gen__edit" id="publishForm">
+                    <!-- Режим просмотра -->
+                    <div id="postView">
+                        <h2 class="gen__post-title" id="postTitleView">{{ post['title'] }}</h2>
+                        <div class="gen__post" id="postTextView">{{ post['text'] }}</div>
+                    </div>
+
+                    <!-- Режим редактирования -->
+                    <div id="postEdit" hidden>
+                        <label class="gen__label" for="post_title">Заголовок</label>
+                        <input class="gen__input" type="text" id="post_title" name="post_title"
+                               value="{{ post['title'] }}" maxlength="200">
+
+                        <label class="gen__label" for="postText">Текст поста</label>
+                        <textarea class="gen__post gen__post--area" id="postText" name="post_text">{{ post['text'] }}</textarea>
+                    </div>
+
+                    <div class="gen__meta">
+                        <span>👤 {{ post['author'] }}</span>
+                        <span>📅 {{ post['date'] }}</span>
+                        <span>⏱ {{ post['read_time'] }}</span>
+                        <span id="charCount">{{ post['text']|length }} символов</span>
+                    </div>
+
+                    {% if post['sources'] %}
+                    <div class="gen__sources">
+                        <span class="gen__sources-label">Источники</span>
+                        <ul>
+                            {% for src in post['sources'] %}
+                            <li><a href="{{ src['url'] }}" target="_blank" rel="noopener">{{ src['title'] }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <!-- Действия: режим просмотра -->
+                    <div class="gen__actions" id="viewActions">
+                        <button class="btn btn--ghost" type="button" id="editPost">✍️ Редактировать</button>
+                        <button class="btn btn--ghost" type="button" id="copyPost" data-title="Пост скопирован">
+                            Скопировать пост
+                        </button>
+                        <button class="btn btn--primary" type="submit" name="action" value="publish">
+                            Опубликовать
+                        </button>
+                        <div class="gen__schedule">
+                            <input class="gen__input gen__input--datetime" type="datetime-local"
+                                   name="schedule_at" id="scheduleAt" aria-label="Дата и время публикации">
+                            <button class="btn btn--soft" type="submit" name="action" value="schedule">
+                                Отложить
+                            </button>
+                        </div>
+                        <button class="btn btn--soft" type="submit" name="action" value="clear">Очистить</button>
+                    </div>
+
+                    <!-- Действия: режим редактирования -->
+                    <div class="gen__actions" id="editActions" hidden>
+                        <button class="btn btn--primary" type="submit" name="action" value="save">💾 Сохранить</button>
+                        <button class="btn btn--ghost" type="button" id="cancelEdit">Отмена</button>
+                    </div>
+                </form>
+
+                <p class="gen__hint">
+                    «Опубликовать» добавит пост в
+                    <a href="{{ url_for('digest') }}">AI-дайджест</a>
+                    {% if tg_ready %}и отправит в Telegram-канал{% else %}(Telegram не подключён){% endif %}.
+                    Расписание — на странице <a href="{{ url_for('scheduled') }}">отложенных постов</a>.
+                </p>
+
+                {% else %}
+                <div class="gen__placeholder">
+                    <span class="gen__placeholder-icon">✍️</span>
+                    <h3>Здесь появится готовый пост</h3>
+                    <p>
+                        Напишите тему, выберите настроение —
+                        и нажмите «Сформировать пост».
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Интенсив — факторинг и AI-дайджест для контрагентов{% endblock %}</title>
+    <meta name="description" content="Факторинг за 1 день, AI-дайджест по контрагентам и личный кабинет с разными сценариями для поставщика и покупателя.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231B4DFF'/><rect y='66' width='100' height='34' rx='0' fill='%23FF3D2E'/><text x='50' y='62' font-size='54' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>И</text></svg>">
+</head>
+<body>
+
+<!-- ================= ШАПКА ================= -->
+<header class="header" id="header">
+    <div class="container header__inner">
+
+        <a href="{{ url_for('index') }}" class="logo" aria-label="Интенсив — на главную">
+            <span class="logo__mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34">
+                    <defs>
+                        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#1B4DFF"/>
+                            <stop offset="55%" stop-color="#4C6FFF"/>
+                            <stop offset="100%" stop-color="#FF3D2E"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="48" height="48" rx="14" fill="url(#lg)"/>
+                    <path d="M14 33V15h13.5c4.7 0 7.5 2.4 7.5 6.2 0 3.9-2.8 6.4-7.5 6.4h-6.2V33H14zm7.3-11h5.2c1.7 0 2.7-.9 2.7-2.4s-1-2.4-2.7-2.4h-5.2V22z" fill="#fff"/>
+                </svg>
+            </span>
+            <span class="logo__text">
+                <b>ИНТЕНСИВ</b>
+                <small>факторинг · AI-дайджест</small>
+            </span>
+        </a>
+
+        <nav class="nav" id="nav">
+            <a href="{{ url_for('index') }}" class="nav__link {{ 'is-active' if request.path == '/' }}">Главная</a>
+            <a href="{{ url_for('types') }}" class="nav__link {{ 'is-active' if request.path == '/types' }}">Виды факторинга</a>
+            <a href="{{ url_for('digest') }}" class="nav__link {{ 'is-active' if request.path == '/digest' }}">AI-дайджест</a>
+            <a href="{{ url_for('generator') }}" class="nav__link {{ 'is-active' if request.path in ['/generator', '/posts'] or request.path.startswith('/post/') }}">Генератор постов</a>
+            <a href="{{ url_for('company') }}" class="nav__link {{ 'is-active' if request.path == '/company' }}">О компании</a>
+            <a href="{{ url_for('index') }}#calc" class="nav__link">Калькулятор</a>
+            <a href="{{ url_for('index') }}#faq" class="nav__link">FAQ</a>
+            <div class="nav__mobile-actions">
+                {% if current_user %}
+                    <a href="{{ url_for('cabinet') }}" class="btn btn--primary">Личный кабинет</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn--primary">Войти по ИНН</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <div class="header__actions">
+            {% if current_user %}
+                <a href="{{ url_for('cabinet') }}" class="btn btn--primary btn--sm">
+                    Кабинет · {{ current_user['company'][:16] }}
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn--primary btn--sm">Получить деньги</a>
+            {% endif %}
+            <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<!-- ================= ОСНОВНОЙ КОНТЕНТ ================= -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ================= ПОДВАЛ ================= -->
+<footer class="footer">
+    <div class="container footer__grid">
+
+        <div class="footer__col footer__col--brand">
+            <div class="logo logo--footer">
+                <span class="logo__mark" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" width="34" height="34">
+                        <rect width="48" height="48" rx="14" fill="#FF3D2E"/>
+                        <path d="M14 33V15h13.5c4.7 0 7.5 2.4 7.5 6.2 0 3.9-2.8 6.4-7.5 6.4h-6.2V33H14zm7.3-11h5.2c1.7 0 2.7-.9 2.7-2.4s-1-2.4-2.7-2.4h-5.2V22z" fill="#fff"/>
+                    </svg>
+                </span>
+                <span class="logo__text"><b>ИНТЕНСИВ</b><small>факторинг · AI-дайджест</small></span>
+            </div>
+            <p class="footer__text">
+                Финансируем поставщиков оборотными деньгами и каждую неделю
+                объясняем, что происходит с деньгами у ваших контрагентов.
+            </p>
+        </div>
+
+        <div class="footer__col">
+            <h4>Продукт</h4>
+            <a href="{{ url_for('types') }}">Виды факторинга</a>
+            <a href="{{ url_for('index') }}#features">Возможности</a>
+            <a href="{{ url_for('index') }}#calc">Калькулятор</a>
+            <a href="{{ url_for('digest') }}">AI-дайджест</a>
+            <a href="{{ url_for('generator') }}">Генератор постов</a>
+            <a href="{{ url_for('posts') }}">Опубликованные посты</a>
+            <a href="{{ url_for('scheduled') }}">Отложенные посты</a>
+        </div>
+
+        <div class="footer__col">
+            <h4>Компания</h4>
+            <a href="{{ url_for('company') }}">О компании</a>
+            <a href="{{ url_for('company') }}#principles">Принципы работы</a>
+            <a href="{{ url_for('company') }}#team">Команда</a>
+            <a href="{{ url_for('company') }}#requisites">Реквизиты</a>
+        </div>
+
+        <div class="footer__col">
+            <h4>Кабинет</h4>
+            <a href="{{ url_for('login') }}">Вход по ИНН</a>
+            <a href="{{ url_for('login') }}">Кабинет поставщика</a>
+            <a href="{{ url_for('login') }}">Кабинет покупателя</a>
+            <a href="{{ url_for('index') }}#faq">Вопросы и ответы</a>
+        </div>
+
+        <div class="footer__col">
+            <h4>Контакты</h4>
+            <a href="tel:+74951204567">+7 (495) 120-45-67</a>
+            <a href="mailto:hello@intensive-factoring.ru">hello@intensive-factoring.ru</a>
+            <span>Москва, ул. Пресненская, 12</span>
+            <span>Пн–Пт, 9:00–19:00</span>
+        </div>
+
+    </div>
+
+    <div class="container footer__bottom">
+        <span>© 2026 Интенсив. Учебный демо-проект.</span>
+        <span>Информация на сайте не является публичной офертой.</span>
+    </div>
+</footer>
+
+<!-- Всплывающее сообщение для демо-режима -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

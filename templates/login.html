@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Вход по ИНН — Интенсив{% endblock %}
+
+{% block content %}
+
+<section class="auth">
+    <div class="auth__aside">
+        <div class="hero__glow hero__glow--red" aria-hidden="true"></div>
+
+        <div class="auth__aside-inner">
+            <span class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span> Без пароля и SMS</span>
+            <h1 class="auth__title">Вход по ИНН —<br>кабинет под вашу роль</h1>
+            <p class="auth__text">
+                Компания определяется по ИНН автоматически. Поставщик попадёт в кабинет
+                с заявками на финансирование, покупатель — в кабинет с реестрами
+                и подтверждениями поставок.
+            </p>
+
+            <ul class="auth__list">
+                <li><span class="auth__mark auth__mark--blue">✓</span> Решение по лимиту за 15 минут</li>
+                <li><span class="auth__mark auth__mark--red">✓</span> AI-прогноз оплаты по каждому дебитору</li>
+                <li><span class="auth__mark auth__mark--blue">✓</span> Документы и заявки с телефона</li>
+            </ul>
+
+            <div class="auth__demo">
+                <b>Демо-доступ</b>
+                <p>Поставщик — ИНН <code>7701234567</code></p>
+                <p>Покупатель — ИНН <code>7807654321</code></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth__form-wrap">
+        <form class="auth__form" method="post" id="loginForm" novalidate>
+            <h2 class="auth__form-title">Вход в личный кабинет</h2>
+            <p class="auth__form-sub">Введите ИНН компании — мы найдём ваш профиль.</p>
+
+            {% if error %}
+            <div class="alert alert--error">{{ error }}</div>
+            {% endif %}
+
+            <label class="field">
+                <span class="field__label">ИНН компании</span>
+                <input class="field__input" type="text" name="inn" id="inn"
+                       inputmode="numeric" autocomplete="off" placeholder="7701234567"
+                       value="{{ request.form.get('inn', '') }}">
+                <span class="field__hint" id="innHint">10 или 12 цифр</span>
+            </label>
+
+            <button class="btn btn--primary btn--block btn--lg" type="submit">Получить доступ</button>
+
+            <p class="auth__note">
+                Продолжая, вы соглашаетесь с условиями обработки персональных данных
+                и подтверждаете полномочия представителя компании.
+            </p>
+
+            <div class="auth__back">
+                <a href="{{ url_for('index') }}">← Вернуться на главную</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

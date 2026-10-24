@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Отложенные посты — Интенсив{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="hero__glow hero__glow--blue" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--red" aria-hidden="true"></div>
+
+    <div class="container page-hero__inner">
+        <span class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span> Публикация по расписанию</span>
+        <h1 class="page-hero__title">Отложенные посты</h1>
+        <p class="page-hero__text">
+            Посты, которые будут опубликованы в заданное время — в
+            <a href="{{ url_for('digest') }}" class="page-hero__link">AI-дайджест</a> на сайте
+            и в Telegram-канал. Пока сервер запущен, они уходят автоматически.
+        </p>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert {{ 'alert--success' if category == 'success' else 'alert--error' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if posts %}
+        <p class="digest__count">В очереди {{ posts|length }} {{ 'пост' if posts|length == 1 else ('поста' if posts|length in [2, 3, 4] else 'постов') }}</p>
+
+        <div class="grid grid-2">
+            {% for item in posts %}
+            <article class="card reveal">
+                <div class="card__head">
+                    <span class="chip chip--0">⏰ {{ item['publish_at'] }}</span>
+                    <span class="card__date">{{ item['created_at'] }}</span>
+                </div>
+
+                <h3 class="card__title">{{ item['title'] }}</h3>
+                <p class="card__text">{{ item['preview'] }}</p>
+
+                <div class="card__foot">
+                    <span class="card__time">👤 {{ item['author'] }} · ⏱ {{ item['read_time'] }}</span>
+                    <form method="post" onsubmit="return confirm('Отменить эту публикацию?');">
+                        <input type="hidden" name="post_id" value="{{ item['id'] }}">
+                        <button class="btn btn--ghost btn--sm" type="submit">Отменить</button>
+                    </form>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="digest__empty">
+            <span class="digest__empty-icon">⏰</span>
+            <h3>Отложенных постов нет</h3>
+            <p>Сформируйте пост в генераторе и нажмите «Отложить», указав дату и время.</p>
+            <a href="{{ url_for('generator') }}" class="btn btn--primary">Открыть генератор</a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

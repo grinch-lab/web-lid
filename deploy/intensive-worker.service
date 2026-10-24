@@ -1,0 +1,14 @@
+[Unit]
+Description=Интенсив — планировщик постов
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/intensive
+ExecStart=/home/ubuntu/intensive/venv/bin/python /home/ubuntu/intensive/worker.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
