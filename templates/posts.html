@@ -63,9 +63,11 @@
                     <span class="card__time">👤 {{ item['author'] }} · ⏱ {{ item['read_time'] }}</span>
                     <div class="card__foot-actions">
                         <a href="{{ url_for('post', post_id=item['id']) }}" class="btn btn--primary btn--sm">Открыть пост</a>
+                        {% if is_admin %}
                         <form method="post" action="{{ url_for('delete_post', post_id=item['id']) }}" onsubmit="return confirm('Удалить пост?');">
                             <button class="btn btn--ghost btn--sm" type="submit">Удалить</button>
                         </form>
+                        {% endif %}
                     </div>
                 </div>
             </article>

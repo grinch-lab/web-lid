@@ -27,6 +27,7 @@ from flask import (
 import os
 import uuid
 from datetime import datetime
+from functools import wraps
 
 from data import (
     COMPANY,
@@ -59,7 +60,7 @@ from postgen import (
 )
 
 # Проверка, настроен ли ключ ProxyAPI (чтобы показать режим в интерфейсе)
-from ai_client import is_configured
+from ai_client import is_configured, load_env
 
 # Публикация постов в AI-дайджест (хранение в posts.json, без базы данных)
 from posts_store import add_post, delete_post as remove_post, get_post, load_posts
@@ -74,6 +75,12 @@ app = Flask(__name__)
 # Ключ нужен, чтобы работала сессия (вход в личный кабинет).
 # В продакшене задавайте через переменную окружения SECRET_KEY.
 app.secret_key = os.environ.get("SECRET_KEY", "intensive-demo-secret-key")
+
+# Пароль администратора: защищает «хозяйские» страницы (генератор, удаление,
+# отложенные посты). Если ADMIN_PASSWORD пустой — защита выключена (локальная
+# разработка). Задаётся в переменной окружения (на Render) или в .env.
+load_env()
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "").strip()
 
 
 # --------------------------------------------------------------------------
@@ -116,6 +123,25 @@ def current_user():
     return None
 
 
+def is_admin():
+    """Возвращает True, если текущая сессия — администратор."""
+    return bool(session.get("admin"))
+
+
+def admin_required(view):
+    """Декоратор: пропускает только администратора.
+
+    Если ADMIN_PASSWORD не задан — защита выключена (режим разработки),
+    и страница открывается без пароля.
+    """
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if not ADMIN_PASSWORD or is_admin():
+            return view(*args, **kwargs)
+        return redirect(url_for("admin_login"))
+    return wrapped
+
+
 @app.context_processor
 def inject_globals():
     """Добавляет общие переменные во все шаблоны (current_user, ставки)."""
@@ -124,6 +150,7 @@ def inject_globals():
 
     return {
         "current_user": current_user(),
+        "is_admin": is_admin(),
         "STATUS_COLORS": STATUS_COLORS,
         "KEY_RATE": key["value"],       # сама ставка, например 14.0
         "KEY_RATE_DATE": key["date"],   # дата, с которой она действует
@@ -199,6 +226,7 @@ def _publish_to_telegram(post):
 
 
 @app.route("/generator", methods=["GET", "POST"])
+@admin_required
 def generator():
     """Генератор постов: нейросеть ищет информацию и пишет пост, текст можно
     отредактировать, опубликовать сразу (сайт + Telegram) или отложить."""
@@ -319,6 +347,7 @@ def generator():
 
 
 @app.route("/scheduled", methods=["GET", "POST"])
+@admin_required
 def scheduled():
     """Отложенные посты: список и отмена публикации."""
     if request.method == "POST":
@@ -359,7 +388,33 @@ def post(post_id):
     return render_template("post.html", item=item)
 
 
+@app.route("/admin", methods=["GET", "POST"])
+def admin_login():
+    """Вход администратора по паролю (защита хозяйских страниц)."""
+    if not ADMIN_PASSWORD:
+        # Пароль не задан — защита выключена, сразу входим
+        session["admin"] = True
+        return redirect(url_for("generator"))
+
+    error = None
+    if request.method == "POST":
+        if request.form.get("password", "") == ADMIN_PASSWORD:
+            session["admin"] = True
+            return redirect(url_for("generator"))
+        error = "Неверный пароль."
+
+    return render_template("admin_login.html", error=error)
+
+
+@app.route("/admin/logout")
+def admin_logout():
+    """Выход администратора."""
+    session.pop("admin", None)
+    return redirect(url_for("index"))
+
+
 @app.route("/post/<post_id>/delete", methods=["POST"])
+@admin_required
 def delete_post(post_id):
     """Удаляет пост из AI-дайджеста (доступно модератору сайта)."""
     if remove_post(post_id):

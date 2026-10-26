@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Вход администратора — Интенсив{% endblock %}
+
+{% block content %}
+
+<section class="auth">
+    <div class="auth__aside">
+        <div class="hero__glow hero__glow--blue" aria-hidden="true"></div>
+
+        <div class="auth__aside-inner">
+            <span class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span> Служебный раздел</span>
+            <h1 class="auth__title">Вход<br>администратора</h1>
+            <p class="auth__text">
+                Генератор постов, публикация в Telegram, отложенные посты и удаление
+                доступны только владельцу сайта.
+            </p>
+        </div>
+    </div>
+
+    <div class="auth__form-wrap">
+        <form class="auth__form" method="post">
+            <h2 class="auth__form-title">Введите пароль</h2>
+            <p class="auth__form-sub">Доступ к управлению сайтом.</p>
+
+            {% if error %}
+            <div class="alert alert--error">{{ error }}</div>
+            {% endif %}
+
+            <label class="field">
+                <span class="field__label">Пароль</span>
+                <input class="field__input" type="password" name="password"
+                       autocomplete="current-password" autofocus>
+            </label>
+
+            <button class="btn btn--primary btn--block btn--lg" type="submit">Войти</button>
+
+            <div class="auth__back">
+                <a href="{{ url_for('index') }}">← Вернуться на главную</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

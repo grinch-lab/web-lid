@@ -120,6 +120,11 @@
             <a href="{{ url_for('login') }}">Кабинет поставщика</a>
             <a href="{{ url_for('login') }}">Кабинет покупателя</a>
             <a href="{{ url_for('index') }}#faq">Вопросы и ответы</a>
+            {% if is_admin %}
+            <a href="{{ url_for('admin_logout') }}">Выход администратора</a>
+            {% else %}
+            <a href="{{ url_for('admin_login') }}">Вход администратора</a>
+            {% endif %}
         </div>
 
         <div class="footer__col">

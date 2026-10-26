@@ -66,9 +66,11 @@
                 Скопировать пост
             </button>
             <button class="btn btn--ghost js-demo" type="button">Поделиться с командой</button>
+            {% if is_admin %}
             <form method="post" action="{{ url_for('delete_post', post_id=item['id']) }}" onsubmit="return confirm('Удалить пост?');">
                 <button class="btn btn--ghost" type="submit">🗑 Удалить пост</button>
             </form>
+            {% endif %}
             <!-- Скрытый текст поста — нужен только для копирования целиком -->
             <textarea id="postBody" class="post__raw" readonly>{{ item['text'] }}</textarea>
         </div>
