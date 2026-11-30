@@ -98,9 +98,9 @@ git push -u origin main
 ошибка сайта. Бесплатное решение — поставить сайт за Cloudflare Worker:
 см. [`deploy/CLOUDFLARE-PROXY.md`](deploy/CLOUDFLARE-PROXY.md).
 
-После деплоя воркера сайт доступен и по зеркальному адресу
-`https://factoring-showcase.<аккаунт>.workers.dev` — без VPN, из любой сети.
-Оба адреса обслуживает один и тот же сервис на Render.
+После деплоя воркера (опционально) сайт был бы доступен и по зеркальному
+адресу `https://factoring-showcase.<аккаунт>.workers.dev`. На 30.11.2026
+воркер не задеплоен: регистрация на cloudflare.com не проходила.
 
 ---
 
