@@ -32,7 +32,7 @@ def main():
     scheduler.start_scheduler()
 
     print("=" * 52)
-    print("  Интенсив — сервер запущен")
+    print("  Web-Lid — сервер запущен")
     print("  Адрес: http://%s:%s" % (host, port))
     print("  Остановить: Ctrl+C")
     print("=" * 52)
