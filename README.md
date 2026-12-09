@@ -1,7 +1,7 @@
 # ИНТЕНСИВ — факторинг и AI-дайджест по контрагентам
 
 **Рабочая версия:** [intensive-rvxp.onrender.com](https://intensive-rvxp.onrender.com)
-**Репозиторий:** [github.com/grinch-lab/intensive](https://github.com/grinch-lab/intensive)
+**Репозиторий:** [github.com/grinch-lab/web-lid](https://github.com/grinch-lab/web-lid)
 
 ![Главная страница](images/01-home.png)
 

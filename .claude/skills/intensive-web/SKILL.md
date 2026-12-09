@@ -69,7 +69,7 @@ python app.py
 
 ## Публикация
 
-Репозиторий: `github.com/grinch-lab/intensive`, ветка `main`, деплой на Render
+Репозиторий: `github.com/grinch-lab/web-lid`, ветка `main`, деплой на Render
 (см. `DEPLOY-RENDER.md`). После `git push` Render пересобирает сервис автоматически.
 
 Перед пушем: `git status` должен быть чистым по посторонним файлам, а `.env`,
